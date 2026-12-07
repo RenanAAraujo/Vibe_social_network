@@ -1000,26 +1000,19 @@ export default function PostCard({
             <span>{hasSaved ? 'Salvo' : 'Salvar'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            title="Copiar link da publicação"
-            className="flex items-center gap-1 text-xs text-gray-500 transition hover:text-indigo-600 dark:hover:text-indigo-400"
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4 text-emerald-500" />
-                <span className="font-medium text-emerald-600 dark:text-emerald-400">
-                  Link copiado!
-                </span>
-              </>
-            ) : (
-              <>
-                <Share2 className="h-4 w-4" />
-                <span></span>
-              </>
-            )}
-          </button>
+<button
+  type="button"
+  onClick={handleCopyLink}
+  title={copied ? "Link copiado!" : "Copiar link da publicação"}
+  aria-label={copied ? "Link copiado!" : "Copiar link da publicação"}
+  className="flex items-center justify-center rounded-lg p-1.5 text-gray-500 transition hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
+>
+  {copied ? (
+    <Check className="h-4 w-4 text-emerald-500" />
+  ) : (
+    <Share2 className="h-4 w-4" />
+  )}
+</button>
         </div>
       </div>
 
