@@ -84,10 +84,10 @@ const loadFeed = async () => {
 
     if (authError) throw authError;
 
-    if (!user) {
-      setLoading(false);
-      return;
-    }
+if (!user) {
+  router.replace('/login');
+  return;
+}
 
     setCurrentUserId(user.id);
 
